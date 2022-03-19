@@ -2,6 +2,7 @@
 #initialize todo file, or read it in if it already exists (home dir)
 readonly todofile=~/.todo
 declare -A tasklist
+declare -a cline #command line
 if [[ -e $todofile ]]; then
   #echo "todo file found!"
   while IFS=':' read -r task status; do
@@ -18,5 +19,7 @@ else
   echo "todo file not found! empty todo file created."
 fi
 
+#read parms here, refer to bash special parameters from GNU manual
+echo "$*"
 #interpret parms here
 
