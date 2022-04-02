@@ -35,10 +35,16 @@ case $1 in
 [A-Za-z]*)
   #if there's no flag and only 1 argument I can assume that this is an item
   #that needs to be added to the todo list
-  echo "A-Za-z matched";;
+  if [[ ${tasklist[$1]} ]]; then
+    echo $1 "already listed."
+  else
+    tasklist[$1]="todo"
+  fi
+  ;;
+  #echo ${!tasklist[@]};;
+  #echo "A-Za-z matched";;
 -[A-Za-z]*)
   declare func=${1:1} #How the fuck would anyone unfamiliar with bash read this
-  #4 different options - list, move to todo, move to done, move to doing
   case "$func" in
   l|list)
     #need a better way to list this
@@ -48,14 +54,60 @@ case $1 in
     echo "tasks listed!";;
   "done")
     #need to check number of args here
-    echo "done?"
-    tasklist[$2]="done";;
+    if [[ $# -ne 2 ]]; then 
+      #need print usage function
+      echo "wrong usage"
+    else
+      #check if task exists, if it does - mark it as done
+      if [[ ${tasklist[$2]} ]]; then
+        tasklist[$2]="done" #this won't do anything until the write-out is done
+        echo $2 "done!"
+      else
+        echo $2 "isn't a listed task."
+      fi
+    fi 
+    ;;
   doing)
-    tasklist[$2]="doing";;
+     if [[ $# -ne 2 ]]; then 
+      #need print usage function
+      echo "wrong usage"
+    else
+      #check if task exists, if it does - mark it as doing
+      if [[ ${tasklist[$2]} ]]; then
+        tasklist[$2]="doing" #this won't do anything until the write-out is done
+        echo $2 "underway!"
+      else
+        echo $2 "isn't a listed task."
+      fi
+    fi
+    ;;
   todo)
-    tasklist[$2]="todo";;
+    if [[ $# -ne 2 ]]; then 
+      #need print usage function
+      echo "wrong usage"
+    else
+      #check if task exists, if it does - mark it as todo
+      if [[ ${tasklist[$2]} ]]; then
+        tasklist[$2]="todo"
+      else
+        echo $2 "isn't a listed task."
+      fi
+    fi 
+    ;;
+  delete)
+    if [[ $# -ne 2 ]]; then 
+      #need print usage function
+      echo "wrong usage"
+    else
+      if [[ ${tasklist[$2]} ]]; then
+        unset tasklist[$2]
+      else
+        echo $2 "isn't a listed task."
+      fi
+    fi
+    ;;
   esac
 ;;
 esac
-
+#need to write usage function
 #write array out to file
