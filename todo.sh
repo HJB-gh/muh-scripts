@@ -38,6 +38,7 @@ case $1 in
   if [[ ${tasklist[$1]} ]]; then
     echo $1 "already listed."
   else
+    echo $1 "listed."
     tasklist[$1]="todo"
   fi
   ;;
@@ -109,5 +110,12 @@ case $1 in
   esac
 ;;
 esac
-#need to write usage function
+
+#remove old todofile, this is inefficent
+rm $todofile
+touch $todofile
 #write array out to file
+for task in ${!tasklist[@]}; do
+  #printf "${task}:${tasklist[$task]}\n"
+  printf "$task:${tasklist[$task]}\n" >> $todofile
+done
