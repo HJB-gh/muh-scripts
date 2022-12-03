@@ -36,7 +36,8 @@ case $1 in
   #if there's no flag and only 1 argument I can assume that this is an item
   #that needs to be added to the todo list
   if [[ ${tasklist[$1]} ]]; then
-    echo $1 "already listed."
+    echo $1 "changed back to todo"
+    tasklist[$1]="todo"
   else
     echo $1 "listed."
     tasklist[$1]="todo"
