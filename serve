@@ -1,3 +1,39 @@
-#!/bin/bash
-#literally just runs a python command.
-python3 -m http.server --bind 127.0.0.1 > /dev/null &
+#!/usr/bin/env python3
+
+import http.server
+import socketserver
+#mostly just copied from python docs, need to turn off caching
+PORT = 8080
+
+#need custom handler
+#thanks stackoverflow.
+class NoCacheHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
+  def end_headers(self):
+    self.send_my_headers()
+    http.server.SimpleHTTPRequestHandler.end_headers(self)
+  
+  def send_my_headers(self):
+    self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+    self.send_header("Pragma", "no-cache")
+    self.send_header("Expires", "0")
+
+  def log_message(self, format, *args):
+    pass
+    #do nothing, I don't want logging output from this
+  
+Handler = NoCacheHTTPRequestHandler
+
+with socketserver.TCPServer(("",PORT), Handler) as httpd:
+  print("serving at port", PORT)
+  try:
+    httpd.allow_reuse_address = True
+    
+    httpd.serve_forever()
+  except OSError as ose:
+    print("OS Error:", ose)
+  except KeyboardInterrupt as ki:
+    print("\nCtrl-C received, closing server")
+    httpd.server_close()
+    httpd.shutdown()
+  #do nothing, don't want random output
+#need to suppress this output
