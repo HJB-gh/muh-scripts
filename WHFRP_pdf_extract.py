@@ -22,22 +22,23 @@ import sys
 def main() -> int:
   doc = fitz.open('/home/hb/Desktop/WHFRP_Career_Compendium.pdf')
   print(doc.page_count)
-  for i in range(221,230):
+  for i in range(6,9):
     page = doc.load_page(i)
     text = page.get_text('text')
+    blocks = page.get_text('blocks')
     print('----------',i)
-    #print(page_text)
+    ##print(blocks)
     lines = text.splitlines()
-    #each page's puretext derivative varies slightly by odd or even page numbers
-    if(i%2==0):
-      del lines[0:3] #delete superfluous lines
-      print(lines[0], lines[1])
-    else:
-      del lines[0:1]
-      for idx,line in enumerate(lines):
-        #baller, this language is NICE when it's nice.
+    for idx,line in enumerate(lines):
+      #baller, this language is NICE when it's nice.
+      lowLine = line.lower()
+      if (lowLine != "careers" and lowLine.isnumeric() == False 
+           and lowLine != "advanced" and lowLine != "basic"):
         print(str(idx) + ": " + line)
+        break
       #print(lines)
+    #for j, block in enumerate(blocks):
+    #  print(str(j) + ": " + str(block))
   
     #print(lines[0:10]) 
     
