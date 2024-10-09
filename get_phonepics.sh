@@ -1,5 +1,5 @@
 #!/bin/sh
-imgs=`adb shell "ls /sdcard/DCIM/Camera" | awk '/^IMG_20211218/ {print $0}'`;
+imgs=`adb shell "ls /sdcard/DCIM/Camera" | awk '/^IMG_/ {print $0}'`;
 #echo $imgs
 for img in $imgs
 do
