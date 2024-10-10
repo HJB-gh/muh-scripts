@@ -14,6 +14,17 @@ main {
   margin-top: 10px;
   padding: 10px;
   background-color: #505050;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: auto auto auto;
+  max-width: 1200px;
+  min-width: 800px;
+}
+
+.cell {
+  display: inline-grid;
+  background-color: #707070;
+  padding: 10px;
 }
 
 header {
@@ -39,10 +50,33 @@ h3, p, h2, a {
 </header>
 
 <main>
-<section> 
+<section class="cell"> 
   <h3>email</h3>
   <p><a href="https://app.tuta.com/login">tutanota</a></p>
   <p><a href="https://account.proton.me/mail">proton</a></p>
+</section>
+<!-- which other links do I want here? -->
+<section class="cell">
+  <h3>search</h3>
+  <p>startpage</p>
+  <p>duck duck go</p>
+</section>
+<section class="cell">
+  <h3>weather</h3>
+  <p> link to bom </p>
+</section>
+<section class="cell">
+  <h3>Bank</h3>
+  <p><a href="www.nab.com.au">here</a></p>
+</section>
+<section class="cell">
+  <h3>misc.</h3>
+  <p>archive .org</p>
+  <p>rpgcodex</p>
+</section>
+<section class="cell">
+  <h3>PermaWIP</h3>
+  <p>yea</p>
 </section>
 </main>
 <body>
