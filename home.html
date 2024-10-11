@@ -11,9 +11,7 @@ body {
 
 main {
   margin: auto;
-  margin-top: 10px;
   padding: 10px;
-  background-color: #505050;
   display: grid;
   gap: 10px;
   grid-template-columns: auto auto auto;
@@ -23,8 +21,9 @@ main {
 
 .cell {
   display: inline-grid;
-  background-color: #707070;
+  background-color: #505050;
   padding: 10px;
+  box-shadow: -3px 3px 3px #101010;
 }
 
 header {
@@ -34,10 +33,15 @@ header {
   margin-top: 10px;
   padding: 10px;
   background-color: #505050;
+  box-shadow: -3px 3px 3px #101010;
 }
 
 h3, p, h2, a {
   margin: 0px;
+}
+
+a {
+  color: white;
 }
 
 </style>
@@ -58,15 +62,15 @@ h3, p, h2, a {
 <!-- which other links do I want here? -->
 <section class="cell">
   <h3>search</h3>
-  <p>startpage</p>
-  <p>duck duck go</p>
+  <p><a href="https://www.startpage.com">startpage</a></p>
+  <p><a href="https://duckduckgo.com">duck duck go</a></p>
 </section>
 <section class="cell">
   <h3>weather</h3>
   <p><a href="http://www.bom.gov.au">BOM</a></p>
 </section>
 <section class="cell">
-  <h3>Bank</h3>
+  <h3>bank</h3>
   <p><a href="https://www.nab.com.au">here</a></p>
 </section>
 <section class="cell">
