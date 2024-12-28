@@ -5,9 +5,19 @@ if [[ $# -lt 1 ]]; then
   exit
 fi
 
-if [[ $1 =~ ^[1-9][0-9]*d[1-9][0-1]*$ ]]; then
-    echo "good dice spec"
+if [[ $1 =~ ^[1-9][0-9]*d[1-9][0-9]*$ ]]; then
+  #these are fun, see Shell Parameter Expansion (Bash Reference Manual)
+  n=${1%d*}
+  k=${1#*d}
+  t=0 #total
+  while [[ $n -gt 0 ]]; do
+    roll=$((1 + $RANDOM % k)) #roll the "die"
+    t=$(($t + $roll))
+    n=$n-1
+    echo $roll
+  done
+  echo "total: $t"
 else
-    echo "bad dice spec"
+  echo "bad dice spec."
 fi
   
