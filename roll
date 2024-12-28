@@ -1,0 +1,13 @@
+#!/bin/bash
+#no args, do nothing
+if [[ $# -lt 1 ]]; then 
+  echo "provide dice spec in the form ndk to roll n k-sided dice."
+  exit
+fi
+
+if [[ $1 =~ ^[1-9][0-9]*d[1-9][0-1]*$ ]]; then
+    echo "good dice spec"
+else
+    echo "bad dice spec"
+fi
+  
