@@ -11,12 +11,16 @@ body {
 
 main {
   margin: auto;
-  padding: 10px;
-  display: grid;
-  gap: 10px;
-  grid-template-columns: auto auto auto;
   max-width: 1200px;
   min-width: 800px;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  max-width: 100%;
+  gap: 10px;
+  box-sizing: border-box;
 }
 
 .cell {
@@ -31,6 +35,7 @@ header {
   min-width: 100px;
   margin: auto;
   margin-top: 10px;
+  margin-bottom: 10px;
   padding: 10px;
   background-color: #505050;
   box-shadow: -3px 3px 3px #101010;
@@ -54,6 +59,7 @@ a {
 </header>
 
 <main>
+<div id="grid">
 <section class="cell"> 
   <h3>email & chat</h3>
   <p><a href="https://app.tuta.com/login">tutanota</a></p>
@@ -86,6 +92,14 @@ a {
   <p><a href="https://aechjay.gitlab.io/permanentwip">yea</a></p>
   <p><a href="https://gitlab.com/users/sign_in">login</a></p>
 </section>
+<section class="cell">
+  <h3>News, feel the DOOM</h3>
+  <p><a href="https://abc.net.au/news">ABC</a></p>
+  <p><a href="https://theguardian.com">Guardian</a></p>
+  <p><a href="https://dw.com">DW</a></p>
+  <p><a href="https://news.ycombinator.com">Hackernews</a></p>
+</section>
+</div>
 </main>
 <body>
 
