@@ -49,12 +49,52 @@ a {
   color: white;
 }
 
+.title
+{
+    font-family:twobit;
+    font-size:45px;
+    margin: 0px;
+}
+
+@keyframes wobble{
+    25% { transform: translate(2px, 2px)}
+    75% { transform: translate(-2px, -2px)}
+}
+
+#r-title
+{
+    color:#ff0000;
+    position:absolute;
+    animation-delay:.66s;
+}
+#b-title
+{
+    color:#0000ff;
+    position:absolute;
+    animation-delay: .33s;
+}
+#g-title
+{
+    color:#00ff00;
+}
+#g-title, #b-title, #r-title
+{
+    mix-blend-mode: lighten;
+    animation-name: wobble;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+}
+
 </style>
 
 <body>
 <header>
 <div id="title">
-<section> <h2> Homepage </h2> </section>
+<section> 
+<h2 class="title" id="r-title">  homepage  </h2>
+<h2 class="title" id="b-title">  homepage  </h2>
+<h2 class="title" id="g-title">  homepage  </h2>
+</section>
 </div>
 </header>
 
@@ -86,9 +126,7 @@ a {
   <p><a href="https://openlibrary.org">openlib</a></p>
 </section>
 <section class="cell">
-  <h3>Gitlab</h3>
-  <p><a href="https://aechjay.gitlab.io/permanentwip">yea</a></p>
-  <p><a href="https://gitlab.com/users/sign_in">login</a></p>
+  <h3>Find a git host</h3>
 </section>
 <section class="cell">
   <h3>News, feel the DOOM</h3>
